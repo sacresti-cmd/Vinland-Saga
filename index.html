@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinland Saga: Northern Roads</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="panel hero-select" id="heroSelectPanel">
+      <h1>Vinland Saga: Northern Roads</h1>
+      <p>
+        A browser RPG inspired by Vinland Saga, cozy exploration games, and classic open-world adventures.
+      </p>
+      <h2>Choose Your Origin</h2>
+      <div id="characterCards" class="character-cards"></div>
+      <button id="startBtn">Start Journey</button>
+      <p class="hint">Move with WASD / Arrow keys. Use <kbd>E</kbd> to interact and <kbd>Space</kbd> to attack.</p>
+    </section>
+
+    <section class="hud panel hidden" id="hud">
+      <div>
+        <strong id="heroName">Hero</strong>
+        <div class="bar-row">
+          <label>HP</label>
+          <div class="bar"><span id="hpBar"></span></div>
+          <small id="hpText"></small>
+        </div>
+        <div class="bar-row">
+          <label>XP</label>
+          <div class="bar"><span id="xpBar"></span></div>
+          <small id="xpText"></small>
+        </div>
+      </div>
+      <div class="stats">
+        <div>Level: <span id="levelText"></span></div>
+        <div>Gold: <span id="goldText"></span></div>
+        <div>Weapon: <span id="weaponText"></span></div>
+        <div>Skin: <span id="skinText"></span></div>
+      </div>
+      <button id="openShopBtn">Shop</button>
+    </section>
+
+    <section class="game-area hidden" id="gameArea">
+      <canvas id="gameCanvas" width="1100" height="640"></canvas>
+      <aside class="side panel">
+        <h3>Journal</h3>
+        <ul id="questList"></ul>
+        <h3>Inventory</h3>
+        <ul id="inventoryList"></ul>
+        <h3>Event Log</h3>
+        <div id="log"></div>
+      </aside>
+    </section>
+
+    <section class="modal hidden" id="dialogModal">
+      <div class="panel modal-content">
+        <h3 id="dialogTitle">Traveler</h3>
+        <p id="dialogBody"></p>
+        <div id="dialogActions" class="actions"></div>
+      </div>
+    </section>
+
+    <section class="modal hidden" id="shopModal">
+      <div class="panel modal-content">
+        <h3>Raven's Supply Hut</h3>
+        <p>Weapons, skins, and relics from all over the North Sea.</p>
+        <div id="shopItems" class="shop-items"></div>
+        <button id="closeShopBtn">Close Shop</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js" type="module"></script>
+</body>
+</html>
